@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imam &amp; Duat Hierarchy — Anbiya, Imams, Hudud and Duat Mutlaqin</title>
+<meta name="description" content="The silsila from the Anbiya and Panjatan Pak through the 21 Imams and the Hudud Kiram to the 53 Duat Mutlaqin, as a tree, list or table.">
+<meta name="theme-color" content="#0f3d3a">
+<script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('idh.theme') || 'emerald'); } catch (e) {}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Silsila">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div id="offline" role="status" hidden>You are offline — everything here still works.</div>
+<header class="top">
+  <a class="brand" href="#/"><img src="assets/icon.svg" alt="" width="36" height="36"><span>Imam &amp; Duat Hierarchy<small>Anbiya · Imams · Hudud · Duat</small></span></a>
+  <button type="button" id="menuBtn" class="burger" aria-expanded="false" aria-controls="mainNav"><span aria-hidden="true">☰</span> Menu</button>
+  <nav id="mainNav" aria-label="Main">
+    <a href="#/" data-key="">Hierarchy</a>
+    <a href="#/s/anbiya" data-key="anbiya">Anbiya</a>
+    <a href="#/s/panjatan" data-key="panjatan">Panjatan</a>
+    <a href="#/s/imams" data-key="imams">Imams</a>
+    <a href="#/s/hudud" data-key="hudud">Hudud</a>
+    <a href="#/s/duat" data-key="duat">Duat Mutlaqin</a>
+    <a href="#/ranks" data-key="ranks">Ranks</a>
+  </nav>
+  <button type="button" id="installBtn" hidden><span aria-hidden="true">⤓</span> Install app</button>
+  <div class="theme">
+    <button type="button" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><span aria-hidden="true">◐</span> Theme</button>
+    <div id="themeMenu" role="menu" hidden></div>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="foot">Names and dates are compiled for reference; please verify before relying on them.<div id="sisters"></div></footer>
+<nav id="tabs" aria-label="Sections">
+  <a href="#/" data-key=""><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M5 16.5V12h14v4.5"/></svg><span>Tree</span></a>
+  <a href="#/s/imams" data-key="imams"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Imams</span></a>
+  <a href="#/s/hudud" data-key="hudud"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>Hudud</span></a>
+  <a href="#/s/duat" data-key="duat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 9h14M5 14h14M5 19h9"/></svg><span>Duat</span></a>
+  <a href="#/ranks" data-key="ranks"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/></svg><span>Ranks</span></a>
+</nav>
+<div id="updateBar" role="status" hidden>A new version is ready. <button type="button" id="updateBtn">Reload</button></div>
+<div id="iosHint" hidden>To install on iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b>. <button type="button" id="iosHintClose" aria-label="Dismiss">×</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/hudud.js"></script>
+<script src="js/duat.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
