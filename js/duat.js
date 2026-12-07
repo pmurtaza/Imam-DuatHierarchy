@@ -42,6 +42,7 @@ window.ID_DUAT = [
  },
  {
   "no": 3,
+  "ref": "https://misbah.info/duat-mutlaqeen/syedna-hatimra/",
   "name": "Syedna Hatim Mohyi'uddin bin Ibrahim al-Haamedi",
   "ce": "1162–1199",
   "ah": "557–596",
@@ -309,6 +310,7 @@ window.ID_DUAT = [
  },
  {
   "no": 19,
+  "ref": "https://misbah.info/duat-mutlaqeen/syedna-idris-imaduddin-ra/",
   "name": "Syedna Idris Imaduddin bin Hasan Badruddin",
   "ce": "1429–1467",
   "ah": "832–872",
@@ -567,11 +569,13 @@ window.ID_DUAT = [
  },
  {
   "no": 34,
+  "ref": "https://misbah.info/duat-mutlaqeen/1315/",
   "name": "Syedna Ismail Badruddin I bin Syedi Moulai Raj Saheb",
   "ce": "1657–1676",
   "ah": "1065–1085",
   "tenure": "19 years, 7 months and 14 days",
   "father": "Maulaya Raj bin Maulaya Adam",
+  "born": "990 H, at Jamnagar",
   "takht": "9th Zilkada 1065 Hijri",
   "wafat": "23 Jumada al-Ukhra 1085 H",
   "urus": "23rd Jamadil Akhar",
@@ -627,6 +631,7 @@ window.ID_DUAT = [
  },
  {
   "no": 37,
+  "ref": "https://misbah.info/duat-mutlaqeen/1323/",
   "name": "Syedna Noor Mohammad Nooruddin bin Musa Kalimuddin",
   "ce": "1711–1719",
   "ah": "1122–1130",
@@ -898,6 +903,7 @@ window.ID_DUAT = [
  },
  {
   "no": 50,
+  "ref": "https://misbah.info/duat-mutlaqeen/syedna-abdullah-badruddinra/",
   "name": "Syedna Abdullah Badruddin bin Syedna Abdul Husain Husamuddin",
   "ce": "1906–1915",
   "ah": "1323–1333",

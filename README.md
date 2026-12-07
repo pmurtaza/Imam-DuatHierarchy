@@ -29,6 +29,10 @@ Then open http://127.0.0.1:8092.
 
 **Everything here is compiled from public lists and must be checked against an authoritative source before it is published.**
 
+### Reference links and the monthly check
+
+Entries taken from an article carry its link in `ref` (shown as "Reference ↗" in every view). `node tools/check-sources.mjs` compares those articles with `tools/sources-snapshot.json` and lists what is new, changed or removed; add `--save` after the data has been updated. A scheduled task in the Claude desktop app runs this on the 1st of each month and leaves any update uncommitted for review.
+
 ### Entries where sources disagreed
 
 - Dai 1 mukasir and Dai 5 mukasir come only from alavibohra.org (Wikipedia leaves them blank).
@@ -48,6 +52,15 @@ Then open http://127.0.0.1:8092.
 - Dai 45 mukasir: Wikipedia 'Mohammed Badruddin' (used); blog 'Mohammad Burhanuddin'.
 - Dai 52 wafat: Hijri day derived (17 Jan 2014, anchored on 4 Feb 2014 = 4 Rabi al-Akhar 1435 from Wikipedia); no source stated '16 Rabi al-Awwal' outright. Mazoon from blog and Wikipedia article text; Wikipedia list leaves it blank.
 - Satr: Syedna Ali as-Sulayhi and Syedna Ahmed al-Mukarram wafat left null (Wikipedia gives conflicting CE years: 1066/1067 and 1086/1091/1098). Maulaya Abdullah wafat 536 AH converted from Wikipedia's '12 August 1141'; Yahya bin Lamak 520 AH from '1126'; Khattab 533 AH from '1138'. Maulaya Nuruddin urus: 15 Muharram per blog, 11 Jumada al-Ula per Wikipedia.
+
+### Added 7 Dec 2026 (Aimmat Tahereen and Hudud Kiram articles) — check these
+
+- Imam al-Amir SA: now 495–526 H, shahadat 4 Zilqad 526 H. Outside histories give 524 H (1130 CE); the earlier entry here said 524 H.
+- Imam al-Aziz SA wafat: 12 Ramadan 386 H here; other sources give 28 Ramadan 386 H.
+- Imam al-Hakim SA: milad 3 Rabi ul-Awwal 375 H here; other sources give 23 Rabi ul-Awwal. Named "Husain al-Hakim" in the article, "Mansur al-Hakim" elsewhere (both kept).
+- Imam al-Mahdi SA: the article gives a Khilafat of 36 years; 297–322 H is 25 (left as it was).
+- 8th Imam: the article gives the laqab al-Radi; the earlier entry "Wafi Ahmed" is kept, with a note.
+- The "Ashab and Ahle Bayt" group lists only those who have an article; it is not a complete list. No wafat year is given where the article gave none.
 
 ## Sister sites
 

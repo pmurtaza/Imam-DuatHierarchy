@@ -5,7 +5,8 @@
   var D = window.ID_DATA, DUAT = window.ID_DUAT || [], HUDUD = window.ID_HUDUD || [];
   var app = document.getElementById('app');
   function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-  function leaf(name, sub, fields, no) { return { name: name, sub: sub || '', no: no || null, fields: (fields || []).filter(function (f) { return f[1]; }) }; }
+  function leaf(name, sub, fields, no, ref) { return { name: name, sub: sub || '', no: no || null, ref: ref || '', fields: (fields || []).filter(function (f) { return f[1]; }) }; }
+  function refLink(l) { return l.ref ? '<a class="ref-link" target="_blank" rel="noopener" href="' + esc(l.ref) + '">Reference ↗</a>' : ''; }
   function branch(name, children, key) { return { name: name, children: children, key: key || null }; }
   function groupBy(rows, fn) {
     var keys = [], map = {};
@@ -23,19 +24,19 @@
   var imams = branch('Imams', D.IMAM_PERIODS.map(function (p) {
     return branch(p.name, D.IMAMS.filter(function (i) { return i.no >= p.range[0] && i.no <= p.range[1]; }).map(function (i) {
       return leaf(i.name, [i.aka ? 'also known as ' + i.aka : '', i.reign ? 'Khilafat ' + i.reign : '', i.resting || ''].filter(Boolean).join(' · ') || (i.note || ''),
-        [['Also known as', i.aka], ['Father', i.father], ['Khilafat', i.reign ? i.reign + ' (' + i.ce + ' CE)' : ''], ['Capital', i.capital], ['Wafat', i.wafat],
-         ['Resting place', i.resting], ['Note', i.note]], i.no);
+        [['Also known as', i.aka], ['Kuniyat', i.kuniyat], ['Father', i.father], ['Mother', i.mother], ['Milad', i.milad], ['Khilafat', i.reign ? i.reign + ' (' + i.ce + ' CE)' : ''], ['Capital', i.capital], ['Wafat', i.wafat],
+         ['Resting place', i.resting], ['Note', i.note]], i.no, i.ref);
     }));
   }), 'imams');
   var hudud = branch('Hudud Kiram', groupBy(HUDUD, function (h) { return h.group || 'Hudud'; }).map(function (g) {
     return branch(g[0], g[1].map(function (h) {
-      return leaf(h.name, [h.role, h.period].filter(Boolean).join(' · '), [['Rank', h.role], ['Period', h.period], ['Wafat', h.wafat], ['Resting place', h.resting]]);
+      return leaf(h.name, [h.role, h.period].filter(Boolean).join(' · '), [['Rank', h.role], ['Period', h.period], ['Wafat', h.wafat], ['Resting place', h.resting], ['Note', h.note]], null, h.ref);
     }));
   }), 'hudud');
   function daiLeaf(d) {
     return leaf(d.name, [d.ah ? d.ah + ' H' : '', d.resting].filter(Boolean).join(' · '),
-      [['Period of dawat', d.ah ? d.ah + ' H (' + d.ce + ' CE)' : ''], ['Duration', d.tenure], ['Father', d.father], ['Takhtnasheeni', d.takht], ['Wafat', d.wafat], ['Urus Mubarak', d.urus],
-       ['Mazoon', (d.mazoon || []).join('; ')], ['Mukasir', (d.mukasir || []).join('; ')], ['Resting place', d.resting], ['Mazaar address', d.address]], d.no);
+      [['Period of dawat', d.ah ? d.ah + ' H (' + d.ce + ' CE)' : ''], ['Duration', d.tenure], ['Father', d.father], ['Born', d.born], ['Takhtnasheeni', d.takht], ['Wafat', d.wafat], ['Urus Mubarak', d.urus],
+       ['Mazoon', (d.mazoon || []).join('; ')], ['Mukasir', (d.mukasir || []).join('; ')], ['Resting place', d.resting], ['Mazaar address', d.address]], d.no, d.ref);
   }
   var duat = branch('Duat Mutlaqin', groupBy(DUAT, function (d) { return d.region || 'India'; }).map(function (g) {
     if (g[0] !== 'India') return branch(g[0], g[1].map(daiLeaf));
@@ -71,7 +72,7 @@
     var kids = node.children, inner;
     if (kids[0] && kids[0].children) inner = kids.map(function (c) { return treeHtml(c, depth + 1, key); }).join('');
     else inner = '<ul>' + kids.map(function (l) {
-      return '<li><b>' + (l.no ? '<span class="n">' + esc(num(l, key)) + '</span> ' : '') + esc(l.name) + '</b>' + (l.sub ? '<span>' + esc(l.sub) + '</span>' : '') + '</li>';
+      return '<li><b>' + (l.no ? '<span class="n">' + esc(num(l, key)) + '</span> ' : '') + esc(l.name) + '</b>' + (l.sub ? '<span>' + esc(l.sub) + '</span>' : '') + refLink(l) + '</li>';
     }).join('') + '</ul>';
     return '<details open' + (depth === 0 ? ' class="root"' : '') + '><summary><b>' + esc(node.name) + '</b><i>' + count(node) + '</i>' +
       (depth > 0 && node.key ? '<a class="open-sec" href="#/s/' + node.key + '">Open</a>' : '') + '</summary>' + inner + '</details>';
@@ -90,24 +91,24 @@
       var l = r.leaf;
       return '<li class="person">' + (l.no ? '<span class="person-no">' + l.no + '</span>' : '') + '<div><h3>' + esc(l.name) + '</h3>' +
         (r.path.length ? '<p class="muted">' + esc(r.path.join(' › ')) + '</p>' : '') +
-        '<dl>' + l.fields.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></div></li>';
+        '<dl>' + l.fields.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' + refLink(l) + '</div></li>';
     }).join('') + '</ol>';
   }
   function table(rows, key) {
     var cols = [];
     rows.forEach(function (r) { r.leaf.fields.forEach(function (f) { if (cols.indexOf(f[0]) < 0) cols.push(f[0]); }); });
-    var hasNo = rows.some(function (r) { return r.leaf.no; }), hasPath = rows.some(function (r) { return r.path.length; });
+    var hasRef = rows.some(function (r) { return r.leaf.ref; }), hasNo = rows.some(function (r) { return r.leaf.no; }), hasPath = rows.some(function (r) { return r.path.length; });
     return '<div class="table-wrap"><table class="duat-table"><thead><tr>' + (hasNo ? '<th>No.</th>' : '') + '<th>Name</th>' + (hasPath ? '<th>Group</th>' : '') +
-      cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) {
+      cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + (hasRef ? '<th>Reference</th>' : '') + '</tr></thead><tbody>' + rows.map(function (r) {
         var m = {}; r.leaf.fields.forEach(function (f) { m[f[0]] = f[1]; });
         return '<tr>' + (hasNo ? '<td class="num-cell">' + (r.leaf.no || '') + '</td>' : '') + '<th scope="row">' + esc(r.leaf.name) + '</th>' +
-          (hasPath ? '<td>' + esc(r.path.join(' › ')) + '</td>' : '') + cols.map(function (c) { return '<td>' + esc(m[c] || '—') + '</td>'; }).join('') + '</tr>';
+          (hasPath ? '<td>' + esc(r.path.join(' › ')) + '</td>' : '') + cols.map(function (c) { return '<td>' + esc(m[c] || '—') + '</td>'; }).join('') + (hasRef ? '<td>' + (refLink(r.leaf) || '—') + '</td>' : '') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
   function bullets(rows, key) {
     return '<ul class="duat-bullets">' + rows.map(function (r) {
       var l = r.leaf;
-      return '<li><b>' + (l.no ? esc(num(l, key)) + ' ' : '') + esc(l.name) + '</b>' + (l.sub ? '<span>' + esc(l.sub) + '</span>' : '') + '</li>';
+      return '<li><b>' + (l.no ? esc(num(l, key)) + ' ' : '') + esc(l.name) + '</b>' + (l.sub ? '<span>' + esc(l.sub) + '</span>' : '') + refLink(l) + '</li>';
     }).join('') + '</ul>';
   }
 

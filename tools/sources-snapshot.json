@@ -1,0 +1,357 @@
+{
+ "saved": "2026-12-07",
+ "articles": {
+  "207": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-ammar-bin-yasir-ra-2",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-ammar-bin-yasir-ra-2/",
+   "title": "Maulana Ammar bin Yasir RA",
+   "modified": "2014-09-27T08:23:04",
+   "hash": "dca443f4f199fb471f213a1f40dc67927e89320f"
+  },
+  "234": {
+   "cat": "Hudud Kiram",
+   "slug": "hudud-kiram",
+   "link": "https://misbah.info/misbah/hududkiram/hudud-kiram/",
+   "title": "Maulana AbizerRA",
+   "modified": "2014-09-27T08:13:35",
+   "hash": "d8606a49903b07805c532b402394fc0d939a20c7"
+  },
+  "662": {
+   "cat": "Hudud Kiram",
+   "slug": "moulana-salman-al-farisira",
+   "link": "https://misbah.info/misbah/hududkiram/moulana-salman-al-farisira/",
+   "title": "Moulana Salman Al-FarisiRA",
+   "modified": "2014-09-27T07:57:52",
+   "hash": "61ccc56244248cec88326628270c2413edbd48cc"
+  },
+  "1300": {
+   "cat": "Duat Mutlaqeen",
+   "slug": "syedna-hatimra",
+   "link": "https://misbah.info/duat-mutlaqeen/syedna-hatimra/",
+   "title": "Syedna HatimRA",
+   "modified": "2014-11-22T09:51:53",
+   "hash": "222bc72431d236d23a10da499d3ffeba6001f854"
+  },
+  "1309": {
+   "cat": "Duat Mutlaqeen",
+   "slug": "syedna-abdullah-badruddinra",
+   "link": "https://misbah.info/duat-mutlaqeen/syedna-abdullah-badruddinra/",
+   "title": "Syedna Abdullah BadruddinRA",
+   "modified": "2014-11-22T09:30:57",
+   "hash": "aea4d51b7c3a633a7b003bc73e140d08bcecb98d"
+  },
+  "1315": {
+   "cat": "Duat Mutlaqeen",
+   "slug": "1315",
+   "link": "https://misbah.info/duat-mutlaqeen/1315/",
+   "title": "Syedna Ismail BadruddinRA",
+   "modified": "2014-11-22T08:27:08",
+   "hash": "5a49145f6025bf8ed70e53495292a74ff7760bf4"
+  },
+  "1323": {
+   "cat": "Duat Mutlaqeen",
+   "slug": "1323",
+   "link": "https://misbah.info/duat-mutlaqeen/1323/",
+   "title": "Syedna Noor Mohammed NooruddinRA",
+   "modified": "2014-11-22T09:49:53",
+   "hash": "bc04d2f97bfe82f6ea8c597fd644f2f552285361"
+  },
+  "1337": {
+   "cat": "Duat Mutlaqeen",
+   "slug": "syedna-idris-imaduddin-ra",
+   "link": "https://misbah.info/duat-mutlaqeen/syedna-idris-imaduddin-ra/",
+   "title": "Syedna Idris ImaduddinRA",
+   "modified": "2014-11-22T09:59:58",
+   "hash": "20a85c0f06b7d15ac7bff224c013c640c846f9bb"
+  },
+  "1344": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-ali-zain-ul-abedeensa",
+   "link": "https://misbah.info/aimat-tahereen/imam-ali-zain-ul-abedeensa/",
+   "title": "Imam Ali Zain ul AbedeenSA",
+   "modified": "2014-11-25T05:32:34",
+   "hash": "943db8d4a38f2a139e7de3f7036b89f2e85ac7b8"
+  },
+  "1349": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-mohammed-ul-baqir-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-mohammed-ul-baqir-sa/",
+   "title": "Imam Mohammed-ul-Baqir SA",
+   "modified": "2014-12-12T06:19:14",
+   "hash": "3d3ea32a522a25e18c39d996fbbce38bf03bc471"
+  },
+  "1353": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-jafar-us-sadiqsa",
+   "link": "https://misbah.info/aimat-tahereen/imam-jafar-us-sadiqsa/",
+   "title": "Imam J afar us SadiqSA",
+   "modified": "2014-11-25T05:54:43",
+   "hash": "5a88d7f1bc5012031a57d3a2d7314a14fd3cf4d2"
+  },
+  "1358": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-ismail-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-ismail-sa/",
+   "title": "Imam IsmailSA",
+   "modified": "2014-11-25T06:02:28",
+   "hash": "252942ab176aebd9b1fb3b01ec567b7d4d29f899"
+  },
+  "1361": {
+   "cat": "Aimmat Tahereen",
+   "slug": "1361",
+   "link": "https://misbah.info/aimat-tahereen/1361/",
+   "title": "Imam AbdullahSA",
+   "modified": "2014-11-25T06:08:08",
+   "hash": "949b7e5703ee4e38c24021df20b6d889f08a7632"
+  },
+  "1366": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-ahmed-ul-mastursa",
+   "link": "https://misbah.info/aimat-tahereen/imam-ahmed-ul-mastursa/",
+   "title": "Imam Ahmed ul MasturSA",
+   "modified": "2014-11-25T06:20:55",
+   "hash": "d7dac2fbcaeb4cd39e24c6bf5884a75698c78ac2"
+  },
+  "1374": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-husain-al-zaki-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-husain-al-zaki-sa/",
+   "title": "Imam Husain al ZakiSA",
+   "modified": "2014-11-25T06:24:17",
+   "hash": "ba73caa67aa75a18105b8136d83f715c48ab4d33"
+  },
+  "1379": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-abdullah-al-mahdi-billahsa",
+   "link": "https://misbah.info/aimat-tahereen/imam-abdullah-al-mahdi-billahsa/",
+   "title": "Imam Abdullah al Mahdi BillahSA",
+   "modified": "2014-11-25T06:26:10",
+   "hash": "468e64749e09c6f7061dc7f0458db72705c6295c"
+  },
+  "1384": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-mohammed-al-qaimsa",
+   "link": "https://misbah.info/aimat-tahereen/imam-mohammed-al-qaimsa/",
+   "title": "Imam Mohammed Al Qa’imSA",
+   "modified": "2014-11-25T07:54:47",
+   "hash": "bf8b8cd5884a050ed50ea82ba9e75081c0b4b2ea"
+  },
+  "1388": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-ismail-al-mansur-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-ismail-al-mansur-sa/",
+   "title": "Imam Ismail al MansurSA",
+   "modified": "2014-11-25T07:54:36",
+   "hash": "1358c5c0e78bd5f8f41c417645fea529ebabb333"
+  },
+  "1393": {
+   "cat": "Aimmat Tahereen",
+   "slug": "1393",
+   "link": "https://misbah.info/aimat-tahereen/1393/",
+   "title": "Imam Moiz SA",
+   "modified": "2014-12-12T06:52:57",
+   "hash": "6ac1b23dc7d3a3c0e476d4d4ce566f8b1e88f79c"
+  },
+  "1397": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-al-aziz-billah-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-al-aziz-billah-sa/",
+   "title": "Imam Al Aziz BillahSA",
+   "modified": "2014-11-25T06:41:02",
+   "hash": "bab41c8dca16d6896d575a4d21e9e693eae0736f"
+  },
+  "1402": {
+   "cat": "Aimmat Tahereen",
+   "slug": "1402",
+   "link": "https://misbah.info/aimat-tahereen/1402/",
+   "title": "Imam Al Hakim be amrillahSA",
+   "modified": "2014-11-25T06:45:21",
+   "hash": "afa2336f0389d7237238c0dc00bcd8ce944f07ba"
+  },
+  "1408": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-ali-azzahirsa",
+   "link": "https://misbah.info/aimat-tahereen/imam-ali-azzahirsa/",
+   "title": "Imam Ali AzzahirSA",
+   "modified": "2014-11-25T08:18:50",
+   "hash": "b0c3e8d20f17d3ec47943953ca744c9c0d2a2b40"
+  },
+  "1412": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-maulana-maad-nil-mustansir-billahsa",
+   "link": "https://misbah.info/aimat-tahereen/imam-maulana-maad-nil-mustansir-billahsa/",
+   "title": "Imam Maulana Ma`ad-nil-Mustansir Billah SA",
+   "modified": "2014-12-12T06:50:27",
+   "hash": "cdade306814b9bfb9fb4286a905c00f52907f199"
+  },
+  "1415": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-ahmed-al-mustali-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-ahmed-al-mustali-sa/",
+   "title": "Imam Ahmed Al MustaliSA",
+   "modified": "2014-11-25T08:18:31",
+   "hash": "6600de366ab7a5008edd5ef7cb92e3a25f923362"
+  },
+  "1418": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-imam-mansoor-al-aamir-bi-ahkaamillah-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-imam-mansoor-al-aamir-bi-ahkaamillah-sa/",
+   "title": "Imam Mansoor Al-Aamir Bi-ahkaamillahSA",
+   "modified": "2014-11-25T08:18:21",
+   "hash": "cd90095bc368df1bcb3375886587e167bb5291c6"
+  },
+  "1426": {
+   "cat": "Aimmat Tahereen",
+   "slug": "imam-maulana-al-imam-a-taiyyeb-sa",
+   "link": "https://misbah.info/aimat-tahereen/imam-maulana-al-imam-a-taiyyeb-sa/",
+   "title": "Imam Maulana Al-Imam A-Taiyyeb SA",
+   "modified": "2014-11-25T07:48:54",
+   "hash": "b2f2fc2faaa32fa8cd5207b89ba031149bab6167"
+  },
+  "1504": {
+   "cat": "Hudud Kiram",
+   "slug": "moulana-miqdad-bin-al-aswad-ra",
+   "link": "https://misbah.info/misbah/hududkiram/moulana-miqdad-bin-al-aswad-ra/",
+   "title": "Moulana Miqdad bin al-Aswad RA",
+   "modified": "2014-12-03T07:26:52",
+   "hash": "bef3d070db9c1a69d22ca7879ef75e400f873782"
+  },
+  "1660": {
+   "cat": "Hudud Kiram",
+   "slug": "jabir-bin-abdullah-al-ansari",
+   "link": "https://misbah.info/misbah/hududkiram/jabir-bin-abdullah-al-ansari/",
+   "title": "Jabir bin Abdullah al-Ansari RA",
+   "modified": "2015-02-06T05:37:03",
+   "hash": "7780368504faf1cb37cea90631b68bf9ab07ea34"
+  },
+  "1868": {
+   "cat": "Hudud Kiram",
+   "slug": "abdullah-bin-masoodra",
+   "link": "https://misbah.info/misbah/hududkiram/abdullah-bin-masoodra/",
+   "title": "Abdullah bin Mas’oodRA",
+   "modified": "2015-04-04T20:15:55",
+   "hash": "04b06f1953e9bd6b5cac5e10729d07bf62fbaacd"
+  },
+  "2063": {
+   "cat": "Hudud Kiram",
+   "slug": "huzaifa-al-yamaanra",
+   "link": "https://misbah.info/misbah/hududkiram/huzaifa-al-yamaanra/",
+   "title": "Huzaifa al-YamaanRA",
+   "modified": "2015-12-01T14:03:50",
+   "hash": "431306b2a2b97fce659cef7f5c7df80a1464d4f0"
+  },
+  "2256": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-jafar-al-tayyar-sa",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-jafar-al-tayyar-sa/",
+   "title": "Maulana Ja’far al-Tayyar SA",
+   "modified": "2015-08-01T09:30:41",
+   "hash": "61b35acbb4ea869e43e23539225ffc12283f54b2"
+  },
+  "2391": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-jafar-al-tayyarsa-continued",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-jafar-al-tayyarsa-continued/",
+   "title": "Maulana Ja’far al TayyarSA II",
+   "modified": "2015-12-01T14:01:19",
+   "hash": "fa778c71bbe5241c68448a206aa78e9f8228e208"
+  },
+  "2579": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-abdullah-bin-abbas-ra",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-abdullah-bin-abbas-ra/",
+   "title": "Maulana Abdullah bin Abbas RA",
+   "modified": "2015-12-01T14:01:04",
+   "hash": "5e07f8d43880531caa1175a663016da44fbf5f0d"
+  },
+  "2935": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-malek-al-ashtar-ra",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-malek-al-ashtar-ra/",
+   "title": "Maulana Malek al Ashtar RA",
+   "modified": "2016-07-21T05:27:44",
+   "hash": "45a67897bb21fa77709d7e34bc25e81b05730208"
+  },
+  "3019": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-hamzah-as",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-hamzah-as/",
+   "title": "Maulana Hamzah AS",
+   "modified": "2016-03-24T06:00:43",
+   "hash": "0e85b2001216c3f35bbeef9fb9fc02188b17809a"
+  },
+  "3081": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-mohammed-ra-bin-abi-bakr",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-mohammed-ra-bin-abi-bakr/",
+   "title": "Maulana Mohammed RA bin Abi Bakr",
+   "modified": "2016-06-19T00:36:02",
+   "hash": "2c9326fdfe4b50b5f68997ab57e8a1041b06fab9"
+  },
+  "3124": {
+   "cat": "Hudud Kiram",
+   "slug": "al-had-al-aalim-al-faadil-syedi-sheikh-qutub-bin-sulaimanjee-qr",
+   "link": "https://misbah.info/misbah/hududkiram/al-had-al-aalim-al-faadil-syedi-sheikh-qutub-bin-sulaimanjee-qr/",
+   "title": "Al-Had Al-´Aalim Al-Faadil Syedi Sheikh Qutub bin Sulaimanjee QR",
+   "modified": "2025-09-23T13:48:39",
+   "hash": "d12d96a4ce330b06262b66c6f2cf4c028dbe7b8b"
+  },
+  "3260": {
+   "cat": "Hudud Kiram",
+   "slug": "umr-bin-al-humq-al-khozaaee-maulana-alissa-shia",
+   "link": "https://misbah.info/misbah/hududkiram/umr-bin-al-humq-al-khozaaee-maulana-alissa-shia/",
+   "title": "Umr bin al Humq al Khozaa’ee Maulana Ali’sSA Shia",
+   "modified": "2016-11-16T11:19:54",
+   "hash": "8920ca260d62df80e1abb084be1a4037e5bc41aa"
+  },
+  "3297": {
+   "cat": "Hudud Kiram",
+   "slug": "oais-al-qarni",
+   "link": "https://misbah.info/misbah/hududkiram/oais-al-qarni/",
+   "title": "Oais al Qarni",
+   "modified": "2017-04-12T08:02:17",
+   "hash": "4940e1819134bc49119b01f3f2349e71b2a3bf1c"
+  },
+  "3314": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-alissa-shia-zaid-bin-soohan-and-jundub",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-alissa-shia-zaid-bin-soohan-and-jundub/",
+   "title": "Zaid bin Soohan and Jundub (Maulana Ali’sSA Shia)",
+   "modified": "2017-06-10T08:43:27",
+   "hash": "47c29f403f07ff66dfd287b0bff315c5d2aa4172"
+  },
+  "3345": {
+   "cat": "Hudud Kiram",
+   "slug": "saad-bin-ubbadah-maulana-alis-sa-shia",
+   "link": "https://misbah.info/misbah/hududkiram/saad-bin-ubbadah-maulana-alis-sa-shia/",
+   "title": "Sa’ad bin Ubbadah (Maulana Ali’s SA Shia)",
+   "modified": "2017-11-04T06:22:09",
+   "hash": "55ae1583018c40a919df86d67a64a9d9dc0e46b4"
+  },
+  "3349": {
+   "cat": "Hudud Kiram",
+   "slug": "abu-ayyub-maulana-alis-shia",
+   "link": "https://misbah.info/misbah/hududkiram/abu-ayyub-maulana-alis-shia/",
+   "title": "Abu Ayyub (Maulana Ali’s Shia)",
+   "modified": "2017-11-04T06:27:24",
+   "hash": "99b756b39e6e0fbfee0f11413a0856883d808c62"
+  },
+  "4742": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-ali-akbar",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-ali-akbar/",
+   "title": "Maulana Ali Akbar",
+   "modified": "2020-08-14T12:16:43",
+   "hash": "901f30e761bc9d0cc5f41fe18a6e35421d418f1e"
+  },
+  "4751": {
+   "cat": "Hudud Kiram",
+   "slug": "maulana-abbas-as",
+   "link": "https://misbah.info/misbah/hududkiram/maulana-abbas-as/",
+   "title": "Maulana Abbas AS",
+   "modified": "2020-08-18T12:03:08",
+   "hash": "3654353509d8cb7c85416848de6fa2ad809fa83f"
+  }
+ }
+}
