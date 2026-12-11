@@ -1,7 +1,7 @@
 /* Imam & Duat Hierarchy service worker. Bump VERSION to drop old caches.
    Network first (a new deploy shows at once), cache as the offline fallback. */
-var VERSION = 'idh-v5';
-var SHELL = ['./', 'index.html', 'css/styles.css', 'css/app.css', 'js/config.js', 'js/data.js', 'js/hudud.js', 'js/duat.js', 'js/live.js', 'js/shell.js', 'js/app.js',
+var VERSION = 'idh-v6';
+var SHELL = ['./', 'index.html', 'css/styles.css', 'css/app.css', 'js/config.js', 'js/data.js', 'js/hudud.js', 'js/duat.js', 'js/live.js', 'js/shell.js', 'js/app.js', 'js/analytics.js',
   'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
