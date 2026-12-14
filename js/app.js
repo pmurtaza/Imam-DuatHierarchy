@@ -141,7 +141,53 @@
     }).join('') + '</ol><p><a class="btn" href="#/">See the full hierarchy</a></p></div>';
   }
 
+  /* ------------------------------------------ Bharmal & Tarmal lineage */
+  var NASAB = window.ID_NASAB || [], nb = { q: '', duat: false };
+  var PIN = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  function nbKids(id) { return NASAB.filter(function (p) { return (p.parent || '') === id; }); }
+  function nbDepth(p) { var n = 1, seen = {}; while (p && p.parent && !seen[p.id]) { seen[p.id] = 1; p = NASAB.filter(function (x) { return x.id === p.parent; })[0]; n++; } return n; }
+  function nbHit(p) { var q = nb.q.trim().toLowerCase(); return !!q && (p.name + ' ' + (p.resting || '') + ' ' + (p.dai || '') + ' ' + (p.spouse || '')).toLowerCase().indexOf(q) >= 0; }
+  function nbCard(p, gen) {
+    return '<div class="nb-card' + (p.dai ? ' is-dai' : '') + (nbHit(p) ? ' is-hit' : '') + '"><span class="nb-gen" aria-label="Generation ' + gen + '">' + gen + '</span><div>' +
+      (p.dai ? '<span class="nb-dai">' + ord(p.dai) + ' Dai</span>' : '') + '<b>' + esc(p.name) + '</b>' +
+      (p.resting ? '<a class="nb-rest" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.resting + ' mazar') + '">' + PIN + ' Madfoon: ' + esc(p.resting) + '</a>' : '') +
+      (p.spouse ? '<span class="nb-sub">' + esc(p.spouse) + '</span>' : '') + (p.note ? '<span class="nb-sub">' + esc(p.note) + '</span>' : '') + '</div></div>';
+  }
+  function nbBranch(p, gen, seen) {
+    if (seen[p.id]) return ''; seen[p.id] = 1;
+    var kids = nbKids(p.id), show = !nb.duat || p.dai || !p.parent;
+    var inner = kids.map(function (k) { return nbBranch(k, gen + 1, seen); }).join('');
+    if (!show) return inner;   /* "Duat only": skip this person, keep the line going */
+    return '<li>' + nbCard(p, gen) + (inner ? '<ul class="' + (kids.length > 1 && !nb.duat ? 'nb-fork' : 'nb-line') + '">' + inner + '</ul>' : '') + '</li>';
+  }
+  function paintNasab() {
+    var roots = nbKids(''), out = $('#nbOut');
+    out.innerHTML = '<div class="nb-roots nb-roots-' + Math.min(roots.length, 3) + '">' + roots.map(function (r) {
+      var n = 0; (function walk(id) { nbKids(id).forEach(function (k) { n++; walk(k.id); }); })(r.id);
+      return '<section class="nb-col" id="nb-' + esc(r.id) + '"><h2>' + esc(r.name) + ' <span>' + (n ? n + ' in the line' : 'line not added yet') + '</span></h2><ul class="nb">' + nbBranch(r, 1, {}) + '</ul></section>';
+    }).join('') + '</div>';
+    var hits = $$('.is-hit', out).length;
+    $('#nbCount').textContent = nb.q.trim() ? hits + (hits === 1 ? ' match' : ' matches') : NASAB.length + ' names · ' + NASAB.filter(function (p) { return p.dai; }).length + ' Duat Mutlaqin';
+  }
+  function renderNasab() {
+    var roots = nbKids('');
+    app.innerHTML = '<div class="card"><h1>Bharmal &amp; Tarmal</h1><p class="lead">The two brothers and the line that descends from them, generation by generation, down to the Dai of the present day.</p>' +
+      '<label class="search"><span class="sr">Search the lineage</span><input type="search" id="nbQ" placeholder="Search a name or place" value="' + esc(nb.q) + '"></label>' +
+      '<div class="view-bar"><p class="muted" id="nbCount"></p><div class="seg views" role="group" aria-label="Show">' +
+      [['0', 'Everyone'], ['1', 'Duat only']].map(function (o) { var on = (nb.duat ? '1' : '0') === o[0]; return '<button type="button" class="opt' + (on ? ' is-on' : '') + '" data-nb="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      (roots.length > 1 ? '<p class="nb-jump">' + roots.map(function (r) { return '<a class="btn" href="#/nasab" data-jump="nb-' + esc(r.id) + '">' + esc(r.name) + '</a>'; }).join('') + '</p>' : '') +
+      '<div id="nbOut"></div><p class="note small">Entered as received; please verify names and resting places before relying on them.</p></div>';
+    paintNasab();
+  }
+
   app.addEventListener('click', function (e) {
+    var nbEl = e.target.closest('[data-nb],[data-jump]');
+    if (nbEl) {
+      if (nbEl.dataset.jump) { e.preventDefault(); var t = document.getElementById(nbEl.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      nb.duat = nbEl.dataset.nb === '1';
+      $$('[data-nb]', app).forEach(function (x) { var s = x === nbEl; x.classList.toggle('is-on', s); x.setAttribute('aria-pressed', s); });
+      return paintNasab();
+    }
     var el = e.target.closest('[data-view],[data-tree]'); if (!el) return;
     var d = el.dataset;
     if (d.tree) {
@@ -154,12 +200,15 @@
     $$('[data-view]', app).forEach(function (x) { var s = x.dataset.view === st.view; x.classList.toggle('is-on', s); x.setAttribute('aria-pressed', s); });
     paint();
   });
-  app.addEventListener('input', function (e) { if (e.target.id === 'q') { st.q = e.target.value; paint(); } });
+  app.addEventListener('input', function (e) {
+    if (e.target.id === 'q') { st.q = e.target.value; paint(); }
+    if (e.target.id === 'nbQ') { nb.q = e.target.value; paintNasab(); var h = $('.is-hit', app); if (h) h.scrollIntoView({ block: 'center' }); e.target.focus(); }
+  });
 
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
     SH.navActive(parts[0] === 's' ? parts[1] : parts[0]);
-    if (parts[0] === 'ranks') renderRanks(); else page(parts[0] === 's' ? parts[1] : null);
+    if (parts[0] === 'nasab') renderNasab(); else if (parts[0] === 'ranks') renderRanks(); else page(parts[0] === 's' ? parts[1] : null);
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);

@@ -36,3 +36,45 @@
 
 /* Reference link under an entry */
 .ref-link { display: inline-block; margin-top: 4px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+
+/* Bharmal & Tarmal lineage (#/nasab) */
+.nb-jump { display: none; gap: 8px; margin: 0 0 14px; }
+.nb-jump .btn { flex: 1; min-height: 44px; padding: 8px 12px; }
+.nb-roots { display: grid; gap: 22px; align-items: start; }
+.nb-roots-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.nb-roots-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nb-col { scroll-margin-top: 84px; }
+.nb-col h2 { font: 700 1.2rem Georgia, serif; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--gold); }
+.nb-col h2 span { font: 400 .82rem "Segoe UI", system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+.nb, .nb ul { list-style: none; margin: 0; padding: 0; }
+.nb ul > li { position: relative; padding-top: 18px; }
+.nb ul > li::before { content: ""; position: absolute; left: 33px; top: 0; height: 18px; border-left: 2px solid var(--gold); }
+.nb ul.nb-fork { margin-left: 33px; border-left: 2px solid var(--gold); }
+.nb ul.nb-fork > li { padding-left: 18px; }
+.nb ul.nb-fork > li::before { left: 0; top: 40px; height: 0; width: 18px; border-left: 0; border-top: 2px solid var(--gold); }
+.nb-card { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.nb-card > div { flex: 1; min-width: 0; }
+.nb-card b { display: block; font: 700 1.02rem/1.3 Georgia, serif; overflow-wrap: anywhere; }
+.nb-gen { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-soft); color: var(--green);
+  font: 700 .95rem Georgia, serif; }
+.nb-card.is-dai { background: var(--green); border-color: var(--green); color: #fff; }
+.nb-card.is-dai .nb-gen { background: var(--gold); color: #fff; }
+.nb-dai { display: inline-block; margin-bottom: 3px; padding: 1px 10px; border-radius: 999px; background: var(--gold); color: #fff; font-size: .74rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; }
+.nb-rest { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin-top: 2px; font-size: .88rem; font-weight: 600; }
+.nb-card.is-dai .nb-rest { color: #f0dcae; }
+.nb-sub { display: block; margin-top: 2px; font-size: .86rem; color: var(--muted); }
+.nb-card.is-dai .nb-sub { color: #d6e2dd; }
+.nb-card.is-hit { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 760px) {
+  #tabs.tabs-6 { grid-template-columns: repeat(6, 1fr); }
+  #tabs.tabs-6 a { font-size: .64rem; padding: 6px 0; }
+  .nb-jump { display: flex; }
+  .nb-roots-2, .nb-roots-3 { grid-template-columns: minmax(0, 1fr); }
+  .nb-card { padding: 10px 12px; gap: 10px; }
+  .nb-gen { width: 34px; height: 34px; font-size: .88rem; }
+  .nb ul > li::before { left: 28px; }
+  .nb ul.nb-fork { margin-left: 28px; }
+  .nb ul.nb-fork > li::before { top: 34px; }
+}
+@media print { .nb-jump { display: none !important; } .nb-card.is-dai { background: #fff; color: #000; border: 2px solid #000; } .nb li { break-inside: avoid; } }

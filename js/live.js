@@ -15,7 +15,7 @@ window.LIVE = (function () {
   var GLOBALS = {
     'zp.details': 'ZP_DETAILS', 'zp.atraaf': 'ZP_ATRAAF', 'zp.duat': 'ZP_DUAT',
     'mc.miqaats': 'MC_MIQAATS',
-    'idh.data': 'ID_DATA', 'idh.hudud': 'ID_HUDUD', 'idh.duat': 'ID_DUAT'
+    'idh.data': 'ID_DATA', 'idh.hudud': 'ID_HUDUD', 'idh.duat': 'ID_DUAT', 'idh.nasab': 'ID_NASAB'
   };
   var builtin = {}, version = {}, mine = [];
 
