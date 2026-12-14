@@ -1,12 +1,8 @@
 /* Lineage of the two brothers Bharmalji and Tarmalji. One row per person; "parent" is the id of the
    person above them in the line (blank for the two brothers). resting = madfoon. dai = Dai number.
-   Entered as supplied on 14 Dec 2026; verify before relying on it. Bharmal's first five generations (added 14 Dec 2026) are from public web pages, see each ref. */
+   Entered as supplied on 14 Dec 2026; verify before relying on it. Only names from a known source are entered (the family's own record, misbah.info); anything from a website carries its link in ref. */
 window.ID_NASAB = [
- {"id":"bharmal","parent":"","name":"Moulai Bharmal","note":"Brother of Tarmalji. The four names below are from public web sources and are not verified."},
- {"id":"b02","parent":"bharmal","name":"Moulai Yaqoob","note":"Named as son of Moulai Bharmal; Patan.","ref":"https://bohraculture.blogspot.com/2014/01/moulai-hasan-fir-bin-ali-of-dawoodi.html"},
- {"id":"b03","parent":"b02","name":"Moulai Ishaq","ref":"https://bohraculture.blogspot.com/2014/01/moulai-hasan-fir-bin-ali-of-dawoodi.html"},
- {"id":"b04","parent":"b03","name":"Moulai Ali","ref":"https://bohraculture.blogspot.com/2014/01/moulai-hasan-fir-bin-ali-of-dawoodi.html"},
- {"id":"b05","parent":"b04","name":"Syedi Hasan Fir Shaheed","resting":"Denmal","note":"Shahadat 23 Moharram 795 H. Public sources name him as an ancestor of the 34th, 35th, 38th, 41st to 43rd and 46th Duat; the generations in between are not entered.","ref":"https://en.wikipedia.org/wiki/Hasan_Pir"},
+ {"id":"bharmal","parent":"","name":"Moulai Bharmal","note":"Brother of Tarmalji. Syedna Ismail Badruddin (RA), the 34th Dai, son of Maulaya Raj (RA), was the first Dai from the house of Bharmal. The names in between have not been entered.","ref":"https://misbah.info/duat-mutlaqeen/1315/"},
  {"id":"tarmal","parent":"","name":"Tarmalji","note":"Brother of Bharmalji."},
  {"id":"t02","parent":"tarmal","name":"Moulai Fakhruddin Shaheed (RA)","resting":"Galiakot"},
  {"id":"t03","parent":"t02","name":"Moulai Dawoodbhai","resting":"Galiakot"},
