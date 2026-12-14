@@ -5,8 +5,22 @@
   var D = window.ID_DATA, DUAT = window.ID_DUAT || [], HUDUD = window.ID_HUDUD || [];
   var app = document.getElementById('app');
   function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-  function leaf(name, sub, fields, no, ref) { return { name: name, sub: sub || '', no: no || null, ref: ref || '', fields: (fields || []).filter(function (f) { return f[1]; }) }; }
-  function refLink(l) { return l.ref ? '<a class="ref-link" target="_blank" rel="noopener" href="' + esc(l.ref) + '">Reference ↗</a>' : ''; }
+  function leaf(name, sub, fields, no, ref, links) { return { name: name, sub: sub || '', no: no || null, ref: ref || '', links: links || [], fields: (fields || []).filter(function (f) { return f[1]; }) }; }
+  function refLink(l) {
+    return (l.ref ? '<a class="ref-link" target="_blank" rel="noopener" href="' + esc(l.ref) + '">Reference ↗</a>' : '') +
+      (l.links && l.links.length ? '<span class="x-links">' + l.links.map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + ' ↗</a>'; }).join('') + '</span>' : '');
+  }
+  /* The same Dai or Imam on the sister sites. */
+  function sis(name) {
+    var s = ((window.APP || {}).sisters || []).filter(function (x) { return x.name === name; })[0]; if (!s) return '';
+    return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://' + location.hostname + ':' + s.port + '/' : (s.url || '');
+  }
+  function xl(kind, no) {
+    var c = sis('Miqaat Calendar'), p = sis('Ziyarat Planner'), out = [];
+    if (c) out.push([kind === 'dai' ? 'Urus in the calendar' : 'In the calendar', c + '#/' + kind + '/' + no]);
+    if (p && kind === 'dai') out.push(['Mazaar in the planner', p + '#/dai/' + no]);
+    return out;
+  }
   function branch(name, children, key) { return { name: name, children: children, key: key || null }; }
   function groupBy(rows, fn) {
     var keys = [], map = {};
@@ -15,6 +29,7 @@
   }
 
   /* ------------------------------------------------- the whole hierarchy */
+  var CAL_IMAMS = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1 };
   var anbiya = branch('Anbiya (Nutaqa) and their Awsiya', D.ANBIYA.map(function (a) {
     return leaf(a.name, 'Wasi: ' + a.wasi, [['Title', a.title], ['Wasi', a.wasi]], a.no);
   }), 'anbiya');
@@ -25,7 +40,7 @@
     return branch(p.name, D.IMAMS.filter(function (i) { return i.no >= p.range[0] && i.no <= p.range[1]; }).map(function (i) {
       return leaf(i.name, [i.aka ? 'also known as ' + i.aka : '', i.reign ? 'Khilafat ' + i.reign : '', i.resting || ''].filter(Boolean).join(' · ') || (i.note || ''),
         [['Also known as', i.aka], ['Kuniyat', i.kuniyat], ['Father', i.father], ['Mother', i.mother], ['Milad', i.milad], ['Khilafat', i.reign ? i.reign + ' (' + i.ce + ' CE)' : ''], ['Capital', i.capital], ['Wafat', i.wafat],
-         ['Resting place', i.resting], ['Note', i.note]], i.no, i.ref);
+         ['Resting place', i.resting], ['Note', i.note]], i.no, i.ref, i.no <= 21 && CAL_IMAMS[i.no] ? xl('imam', i.no) : []);
     }));
   }), 'imams');
   var hudud = branch('Hudud Kiram', groupBy(HUDUD, function (h) { return h.group || 'Hudud'; }).map(function (g) {
@@ -36,7 +51,7 @@
   function daiLeaf(d) {
     return leaf(d.name, [d.ah ? d.ah + ' H' : '', d.resting].filter(Boolean).join(' · '),
       [['Period of dawat', d.ah ? d.ah + ' H (' + d.ce + ' CE)' : ''], ['Duration', d.tenure], ['Father', d.father], ['Born', d.born], ['Takhtnasheeni', d.takht], ['Wafat', d.wafat], ['Urus Mubarak', d.urus],
-       ['Mazoon', (d.mazoon || []).join('; ')], ['Mukasir', (d.mukasir || []).join('; ')], ['Resting place', d.resting], ['Mazaar address', d.address]], d.no, d.ref);
+       ['Mazoon', (d.mazoon || []).join('; ')], ['Mukasir', (d.mukasir || []).join('; ')], ['Resting place', d.resting], ['Mazaar address', d.address]], d.no, d.ref, xl('dai', d.no));
   }
   var duat = branch('Duat Mutlaqin', groupBy(DUAT, function (d) { return d.region || 'India'; }).map(function (g) {
     if (g[0] !== 'India') return branch(g[0], g[1].map(daiLeaf));
@@ -54,6 +69,7 @@
   }
   function count(node) { return node.children ? node.children.reduce(function (n, c) { return n + count(c); }, 0) : 1; }
   function hit(l, q) {
+    if (st.no) return l.no === st.no;   /* opened from a link to one Dai or Imam */
     if (!q) return true;
     var s = (l.name + ' ' + l.sub + ' ' + (l.no || '') + ' ' + l.fields.map(function (f) { return f[1]; }).join(' ')).toLowerCase();
     return q.split(/\s+/).every(function (w) { return s.indexOf(w) >= 0; });
@@ -114,7 +130,7 @@
 
   /* ------------------------------------------------------------- pages */
   var VIEWS = [['tree', 'Tree'], ['list', 'List'], ['table', 'Table'], ['bullet', 'Bullets']];
-  var st = { key: null, q: '', view: 'tree' };
+  var st = { key: null, q: '', view: 'tree', no: null };
   function page(key) {
     var node = key ? SECTIONS[key] : ROOT;
     if (!node) { location.hash = '#/'; return; }
@@ -130,7 +146,7 @@
   function paint() {
     var node = st.key ? SECTIONS[st.key] : ROOT, q = st.q.trim().toLowerCase(), out = $('#out');
     var pruned = prune(node, q), rows = pruned ? leaves(pruned) : [];
-    $('#count').textContent = rows.length + (rows.length === 1 ? ' name' : ' names');
+    $('#count').innerHTML = rows.length + (rows.length === 1 ? ' name' : ' names') + (st.no ? ' · <a href="#/s/' + st.key + '">Show all</a>' : '');
     if (!rows.length) { out.innerHTML = '<p class="note">Nothing matches. Try another spelling.</p>'; return; }
     if (st.view === 'tree') { out.innerHTML = '<div class="duat-tree">' + treeHtml(pruned, 0, st.key) + '</div>'; treeLinks(out); return; }
     out.innerHTML = (st.view === 'table' ? table : st.view === 'bullet' ? bullets : cards)(rows, st.key);
@@ -151,6 +167,8 @@
     return '<div class="nb-card' + (p.dai ? ' is-dai' : '') + (nbHit(p) ? ' is-hit' : '') + '"><span class="nb-gen" aria-label="Generation ' + gen + '">' + gen + '</span><div>' +
       (p.dai ? '<span class="nb-dai">' + ord(p.dai) + ' Dai</span>' : '') + '<b>' + esc(p.name) + '</b>' +
       (p.resting ? '<a class="nb-rest" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.resting + ' mazar') + '">' + PIN + ' Madfoon: ' + esc(p.resting) + '</a>' : '') +
+      (p.dai ? '<a class="nb-rest" href="#/dai/' + p.dai + '">Details of the ' + ord(p.dai) + ' Dai</a>' : '') +
+      (p.ref ? '<a class="nb-rest" target="_blank" rel="noopener" href="' + esc(p.ref) + '">Reference ↗</a>' : '') +
       (p.spouse ? '<span class="nb-sub">' + esc(p.spouse) + '</span>' : '') + (p.note ? '<span class="nb-sub">' + esc(p.note) + '</span>' : '') + '</div></div>';
   }
   function nbBranch(p, gen, seen) {
@@ -201,12 +219,17 @@
     paint();
   });
   app.addEventListener('input', function (e) {
-    if (e.target.id === 'q') { st.q = e.target.value; paint(); }
+    if (e.target.id === 'q') { st.q = e.target.value; st.no = null; paint(); }
     if (e.target.id === 'nbQ') { nb.q = e.target.value; paintNasab(); var h = $('.is-hit', app); if (h) h.scrollIntoView({ block: 'center' }); e.target.focus(); }
   });
 
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
+    if ((parts[0] === 'dai' || parts[0] === 'imam') && +parts[1]) {   /* one Dai or Imam, e.g. from the calendar or the planner */
+      var k = parts[0] === 'dai' ? 'duat' : 'imams';
+      SH.navActive(k); st.key = k; st.q = ''; st.view = 'list'; st.no = +parts[1]; page(k); window.scrollTo(0, 0); return;
+    }
+    st.no = null;
     SH.navActive(parts[0] === 's' ? parts[1] : parts[0]);
     if (parts[0] === 'nasab') renderNasab(); else if (parts[0] === 'ranks') renderRanks(); else page(parts[0] === 's' ? parts[1] : null);
     window.scrollTo(0, 0);

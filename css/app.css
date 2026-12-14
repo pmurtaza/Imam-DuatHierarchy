@@ -78,3 +78,8 @@
   .nb ul.nb-fork > li::before { top: 34px; }
 }
 @media print { .nb-jump { display: none !important; } .nb-card.is-dai { background: #fff; color: #000; border: 2px solid #000; } .nb li { break-inside: avoid; } }
+
+/* Links to the same Dai, Imam or mazaar on the sister sites */
+.x-links, .mq .x-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: .85rem; font-weight: 600; }
+.x-links a { display: inline-flex; align-items: center; min-height: 32px; white-space: nowrap; }
+.nb-card .nb-rest + .nb-rest { margin-left: 12px; }
